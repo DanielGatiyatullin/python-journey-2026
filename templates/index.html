@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Energy Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI Energy Calculator</h1>
+        <p class="description">
+            Анализ текстовых запросов с помощью искусственного интеллекта
+        </p>
+
+        <form method="POST">
+            <label for="prompt">Введите свой запрос:</label>
+
+            <textarea
+                id="prompt"
+                name="prompt"
+                placeholder="Напишите что-нибудь..."
+                required
+            ></textarea>
+
+            <button type="submit">Рассчитать токены</button>
+        </form>
+
+        {% if token_count is not none %}
+            <div class="result">
+                <h2>Результат</h2>
+                <p>Количество токенов: <strong>{{ token_count }}</strong></p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
